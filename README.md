@@ -1,4 +1,4 @@
-# Sprints Ai Grader Api Containerization And Qa
+# Sprints AI Grader API Containerization And QA
 
 Two-week capstone delivery for Elena Rostova (Release Manager, Sprints). The brief asked for a
 containerised Java grading API, a Postman collection, a REST Assured suite, a written handover
