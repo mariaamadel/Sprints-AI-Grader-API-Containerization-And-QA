@@ -1,0 +1,302 @@
+[
+  {
+    "student_id": "SPR-10001",
+    "assignment_id": "ASG-HW-01",
+    "language": "java",
+    "code_snippet": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Sprints!\");\n    }\n}"
+  },
+  {
+    "student_id": "SPR-10002",
+    "assignment_id": "ASG-HW-01",
+    "language": "python",
+    "code_snippet": "print(\"Hello, Sprints!\")"
+  },
+  {
+    "student_id": "SPR-10003",
+    "assignment_id": "ASG-HW-01",
+    "language": "javascript",
+    "code_snippet": "console.log(\"Hello, Sprints!\");"
+  },
+  {
+    "student_id": "SPR-10004",
+    "assignment_id": "ASG-HW-01",
+    "language": "cpp",
+    "code_snippet": "#include <iostream>\n\nint main() {\n    std::cout << \"Hello, Sprints!\" << std::endl;\n    return 0;\n}"
+  },
+  {
+    "student_id": "SPR-10005",
+    "assignment_id": "ASG-HW-01",
+    "language": "python",
+    "code_snippet": "def greet():\n    return \"Hello, Sprints!\"\n\nprint(greet())"
+  },
+  {
+    "student_id": "SPR-10006",
+    "assignment_id": "ASG-FZ-02",
+    "language": "java",
+    "code_snippet": "public class FizzBuzz {\n    public void print(int n) {\n        for(int i=1; i<=n; i++) {\n            if(i%15==0) System.out.println(\"FizzBuzz\");\n            else if(i%3==0) System.out.println(\"Fizz\");\n            else if(i%5==0) System.out.println(\"Buzz\");\n            else System.out.println(i);\n        }\n    }\n}"
+  },
+  {
+    "student_id": "SPR-10007",
+    "assignment_id": "ASG-FZ-02",
+    "language": "python",
+    "code_snippet": "def fizz_buzz(n):\n    for i in range(1, n+1):\n        if i % 15 == 0: print(\"FizzBuzz\")\n        elif i % 3 == 0: print(\"Fizz\")\n        elif i % 5 == 0: print(\"Buzz\")\n        else: print(i)"
+  },
+  {
+    "student_id": "SPR-10008",
+    "assignment_id": "ASG-FZ-02",
+    "language": "javascript",
+    "code_snippet": "function fizzBuzz(n) {\n    for(let i=1; i<=n; i++) {\n        if(i%15===0) console.log('FizzBuzz');\n        else if(i%3===0) console.log('Fizz');\n        else if(i%5===0) console.log('Buzz');\n        else console.log(i);\n    }\n}"
+  },
+  {
+    "student_id": "SPR-10009",
+    "assignment_id": "ASG-FZ-02",
+    "language": "cpp",
+    "code_snippet": "#include <iostream>\nusing namespace std;\nvoid fizzBuzz(int n) {\n    for(int i=1;i<=n;i++){\n        if(i%15==0) cout<<\"FizzBuzz\"<<endl;\n        else if(i%3==0) cout<<\"Fizz\"<<endl;\n        else if(i%5==0) cout<<\"Buzz\"<<endl;\n        else cout<<i<<endl;\n    }\n}"
+  },
+  {
+    "student_id": "SPR-10010",
+    "assignment_id": "ASG-FZ-02",
+    "language": "java",
+    "code_snippet": "class Solution {\n    public void fizzBuzz() {\n        // Student forgot to implement this method\n    }\n}"
+  },
+  {
+    "student_id": "SPR-10011",
+    "assignment_id": "ASG-FC-03",
+    "language": "python",
+    "code_snippet": "def factorial(n):\n    if n == 0:\n        return 1\n    return n * factorial(n-1)"
+  },
+  {
+    "student_id": "SPR-10012",
+    "assignment_id": "ASG-FC-03",
+    "language": "java",
+    "code_snippet": "public int factorial(int n) {\n    if(n <= 1) return 1;\n    return n * factorial(n-1);\n}"
+  },
+  {
+    "student_id": "SPR-10013",
+    "assignment_id": "ASG-FC-03",
+    "language": "javascript",
+    "code_snippet": "const factorial = n => (n === 0 || n === 1) ? 1 : n * factorial(n-1);"
+  },
+  {
+    "student_id": "SPR-10014",
+    "assignment_id": "ASG-FC-03",
+    "language": "cpp",
+    "code_snippet": "int factorial(int n) {\n    return (n == 1 || n == 0) ? 1 : n * factorial(n - 1);\n}"
+  },
+  {
+    "student_id": "SPR-10015",
+    "assignment_id": "ASG-FC-03",
+    "language": "python",
+    "code_snippet": "import math\n\ndef factorial(n):\n    return math.factorial(n)"
+  },
+  {
+    "student_id": "SPR-10016",
+    "assignment_id": "ASG-FB-04",
+    "language": "java",
+    "code_snippet": "public int fib(int n) {\n    if (n <= 1) return n;\n    return fib(n-1) + fib(n-2);\n}"
+  },
+  {
+    "student_id": "SPR-10017",
+    "assignment_id": "ASG-FB-04",
+    "language": "python",
+    "code_snippet": "def fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a"
+  },
+  {
+    "student_id": "SPR-10018",
+    "assignment_id": "ASG-FB-04",
+    "language": "javascript",
+    "code_snippet": "function fib(n) {\n    if (n <= 1) return n;\n    return fib(n-1) + fib(n-2);\n}"
+  },
+  {
+    "student_id": "SPR-10019",
+    "assignment_id": "ASG-FB-04",
+    "language": "cpp",
+    "code_snippet": "int fib(int n) {\n    if(n<=1) return n;\n    return fib(n-1)+fib(n-2);\n}"
+  },
+  {
+    "student_id": "SPR-10020",
+    "assignment_id": "ASG-FB-04",
+    "language": "java",
+    "code_snippet": "public int fib(int n) {\n    int a=0, b=1, c;\n    if(n==0) return a;\n    for(int i=2; i<=n; i++) {\n        c = a + b;\n        a = b;\n        b = c;\n    }\n    return b;\n}"
+  },
+  {
+    "student_id": "SPR-10021",
+    "assignment_id": "ASG-SA-05",
+    "language": "python",
+    "code_snippet": "def sum_arr(arr):\n    return sum(arr)"
+  },
+  {
+    "student_id": "SPR-10022",
+    "assignment_id": "ASG-SA-05",
+    "language": "java",
+    "code_snippet": "public int sum(int[] arr) {\n    int s = 0;\n    for(int n : arr) s += n;\n    return s;\n}"
+  },
+  {
+    "student_id": "SPR-10023",
+    "assignment_id": "ASG-SA-05",
+    "language": "javascript",
+    "code_snippet": "const sum = arr => arr.reduce((acc, curr) => acc + curr, 0);"
+  },
+  {
+    "student_id": "SPR-10024",
+    "assignment_id": "ASG-SA-05",
+    "language": "cpp",
+    "code_snippet": "#include <vector>\n#include <numeric>\n\nint sumArray(std::vector<int> arr) {\n    return std::accumulate(arr.begin(), arr.end(), 0);\n}"
+  },
+  {
+    "student_id": "SPR-10025",
+    "assignment_id": "ASG-SA-05",
+    "language": "python",
+    "code_snippet": "def sum_arr(arr):\n    total = 0\n    for x in arr:\n        total += x\n    return total"
+  },
+  {
+    "student_id": "SPR-10026",
+    "assignment_id": "ASG-RS-06",
+    "language": "java",
+    "code_snippet": "public String reverse(String s) {\n    return new StringBuilder(s).reverse().toString();\n}"
+  },
+  {
+    "student_id": "SPR-10027",
+    "assignment_id": "ASG-RS-06",
+    "language": "python",
+    "code_snippet": "def reverse_str(s):\n    return s[::-1]"
+  },
+  {
+    "student_id": "SPR-10028",
+    "assignment_id": "ASG-RS-06",
+    "language": "javascript",
+    "code_snippet": "const reverseString = s => s.split('').reverse().join('');"
+  },
+  {
+    "student_id": "SPR-10029",
+    "assignment_id": "ASG-RS-06",
+    "language": "cpp",
+    "code_snippet": "#include <string>\n#include <algorithm>\n\nstd::string reverseString(std::string s) {\n    std::reverse(s.begin(), s.end());\n    return s;\n}"
+  },
+  {
+    "student_id": "SPR-10030",
+    "assignment_id": "ASG-RS-06",
+    "language": "java",
+    "code_snippet": "public String reverse(String str) {\n    String rev=\"\";\n    for(int i=str.length()-1; i>=0; i--) {\n        rev += str.charAt(i);\n    }\n    return rev;\n}"
+  },
+  {
+    "student_id": "SPR-10031",
+    "assignment_id": "ASG-PL-07",
+    "language": "python",
+    "code_snippet": "def is_palindrome(s):\n    return s == s[::-1]"
+  },
+  {
+    "student_id": "SPR-10032",
+    "assignment_id": "ASG-PL-07",
+    "language": "java",
+    "code_snippet": "public boolean isPalindrome(String s) {\n    return s.equals(new StringBuilder(s).reverse().toString());\n}"
+  },
+  {
+    "student_id": "SPR-10033",
+    "assignment_id": "ASG-PL-07",
+    "language": "javascript",
+    "code_snippet": "const isPalindrome = s => s === s.split('').reverse().join('');"
+  },
+  {
+    "student_id": "SPR-10034",
+    "assignment_id": "ASG-PL-07",
+    "language": "cpp",
+    "code_snippet": "#include <string>\n#include <algorithm>\n\nbool isPalindrome(std::string s) {\n    std::string r = s;\n    std::reverse(r.begin(), r.end());\n    return s == r;\n}"
+  },
+  {
+    "student_id": "SPR-10035",
+    "assignment_id": "ASG-PL-07",
+    "language": "python",
+    "code_snippet": "def is_palindrome(s):\n    for i in range(len(s) // 2):\n        if s[i] != s[-i-1]:\n            return False\n    return True"
+  },
+  {
+    "student_id": "SPR-10036",
+    "assignment_id": "ASG-FM-08",
+    "language": "java",
+    "code_snippet": "public int findMax(int[] arr) {\n    int max = arr[0];\n    for(int i=1; i<arr.length; i++) {\n        if(arr[i] > max) max = arr[i];\n    }\n    return max;\n}"
+  },
+  {
+    "student_id": "SPR-10037",
+    "assignment_id": "ASG-FM-08",
+    "language": "python",
+    "code_snippet": "def find_max(arr):\n    return max(arr)"
+  },
+  {
+    "student_id": "SPR-10038",
+    "assignment_id": "ASG-FM-08",
+    "language": "javascript",
+    "code_snippet": "const findMax = arr => Math.max(...arr);"
+  },
+  {
+    "student_id": "SPR-10039",
+    "assignment_id": "ASG-FM-08",
+    "language": "cpp",
+    "code_snippet": "#include <vector>\n#include <algorithm>\n\nint findMax(std::vector<int> v) {\n    return *std::max_element(v.begin(), v.end());\n}"
+  },
+  {
+    "student_id": "SPR-10040",
+    "assignment_id": "ASG-FM-08",
+    "language": "java",
+    "code_snippet": "import java.util.Arrays;\n\npublic int findMax(int[] arr) {\n    return Arrays.stream(arr).max().getAsInt();\n}"
+  },
+  {
+    "student_id": "SPR-10041",
+    "assignment_id": "ASG-CV-09",
+    "language": "python",
+    "code_snippet": "def count_vowels(s):\n    return sum(1 for c in s.lower() if c in 'aeiou')"
+  },
+  {
+    "student_id": "SPR-10042",
+    "assignment_id": "ASG-CV-09",
+    "language": "java",
+    "code_snippet": "public int countVowels(String s) {\n    int count = 0;\n    for(char ch : s.toLowerCase().toCharArray()) {\n        if(\"aeiou\".indexOf(ch) != -1) count++;\n    }\n    return count;\n}"
+  },
+  {
+    "student_id": "SPR-10043",
+    "assignment_id": "ASG-CV-09",
+    "language": "javascript",
+    "code_snippet": "const countVowels = s => (s.match(/[aeiou]/gi) || []).length;"
+  },
+  {
+    "student_id": "SPR-10044",
+    "assignment_id": "ASG-CV-09",
+    "language": "cpp",
+    "code_snippet": "#include <string>\n\nint countVowels(std::string s) {\n    int c = 0;\n    for(char ch : s) {\n        ch = tolower(ch);\n        if(ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u') c++;\n    }\n    return c;\n}"
+  },
+  {
+    "student_id": "SPR-10045",
+    "assignment_id": "ASG-CV-09",
+    "language": "python",
+    "code_snippet": "import re\n\ndef count_vowels(s):\n    return len(re.findall(r'[aeiou]', s, re.IGNORECASE))"
+  },
+  {
+    "student_id": "SPR-10046",
+    "assignment_id": "ASG-EO-10",
+    "language": "java",
+    "code_snippet": "public String evenOrOdd(int n) {\n    return n % 2 == 0 ? \"Even\" : \"Odd\";\n}"
+  },
+  {
+    "student_id": "SPR-10047",
+    "assignment_id": "ASG-EO-10",
+    "language": "python",
+    "code_snippet": "def even_or_odd(n):\n    return \"Even\" if n % 2 == 0 else \"Odd\""
+  },
+  {
+    "student_id": "SPR-10048",
+    "assignment_id": "ASG-EO-10",
+    "language": "javascript",
+    "code_snippet": "const evenOrOdd = n => n % 2 === 0 ? 'Even' : 'Odd';"
+  },
+  {
+    "student_id": "SPR-10049",
+    "assignment_id": "ASG-EO-10",
+    "language": "cpp",
+    "code_snippet": "#include <string>\n\nstd::string evenOrOdd(int n) {\n    return (n % 2 == 0) ? \"Even\" : \"Odd\";\n}"
+  },
+  {
+    "student_id": "SPR-10050",
+    "assignment_id": "ASG-EO-10",
+    "language": "java",
+    "code_snippet": "public String evenOrOdd(int n) {\n    if (n % 2 == 0) {\n        return \"Even\";\n    } else {\n        return \"Odd\";\n    }\n}\n"
+  }
+]

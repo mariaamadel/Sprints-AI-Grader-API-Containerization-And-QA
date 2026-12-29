@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprints AI Grader API Capstone Report</title>
+    <style>
+        /* Base Styles */
+        :root {
+            --primary-color: #0d47a1;
+            --secondary-color: #1976d2;
+            --accent-color: #ffb300;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --bg-body: #f4f7f9;
+            --bg-container: #ffffff;
+            --border-color: #e0e0e0;
+            --instruction-bg: #e3f2fd;
+            --instruction-border: #64b5f6;
+            --success-color: #2e7d32;
+            --error-color: #c62828;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-body);
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            background: var(--bg-container);
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Typography & Headings */
+        header {
+            border-bottom: 4px solid var(--primary-color);
+            padding-bottom: 25px;
+            margin-bottom: 35px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+            margin-left: 5px;
+        }
+
+        h1 {
+            color: #111;
+            font-size: 32px;
+            margin: 10px 0;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 45px;
+            font-size: 24px;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            margin-top: 25px;
+            font-size: 18px;
+        }
+
+        p, li {
+            font-size: 15px;
+            color: #444;
+        }
+
+        /* Document Metadata Table */
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .meta-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .meta-table td:first-child {
+            width: 25%;
+            font-weight: 600;
+            color: var(--text-main);
+            background-color: #f0f0f0;
+        }
+
+        /* Instructional Blocks */
+        .instructions {
+            background-color: var(--instruction-bg);
+            border-left: 4px solid var(--instruction-border);
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-size: 14px;
+            color: #1565c0;
+        }
+        
+        .instructions strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #0d47a1;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Data Tables */
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        table.data-table th, table.data-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        table.data-table th {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        table.data-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .status-pass { color: var(--success-color); font-weight: bold; }
+        .status-fail { color: var(--error-color); font-weight: bold; }
+        .status-pending { color: #f57c00; font-weight: bold; }
+
+        /* Code Snippets */
+        code {
+            background-color: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            color: #d32f2f;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">SPRINTS<span>.AI</span></div>
+            <h1>Technical Handover Report</h1>
+            <p>AI Grader v2 API: Containerization & Automated Testing Delivery</p>
+        </header>
+
+        <section class="metadata">
+            <table class="meta-table">
+                <tr>
+                    <td>Project Title</td>
+                    <td>Sprints AI Grader API Delivery Project</td>
+                </tr>
+                <tr>
+                    <td>Consultant Name</td>
+                    <td>[Insert Your Name Here]</td>
+                </tr>
+                <tr>
+                    <td>Role</td>
+                    <td>Advanced DevOps and QA Automation Consultant</td>
+                </tr>
+                <tr>
+                    <td>Project Stakeholder</td>
+                    <td>Elena Rostova, Release Manager</td>
+                </tr>
+                <tr>
+                    <td>Date of Submission</td>
+                    <td>[Insert Date Here]</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="executive-summary">
+            <h2>1. Executive Summary</h2>
+            <div class="instructions">
+                <strong>Consultant Instructions:</strong> Replace the placeholder text below with a brief, 2-3 paragraph summary of the engagement. Mention the business context (5,000 learners cohort), the transition from bare metal to Docker, and the implementation of robust CI/CD testing pipelines.
+            </div>
+            <p>[Draft your executive summary here. Detail how your work bridged the gap between development and production workflows, eliminated the "it works on my machine" problem, and established high-confidence test automation prior to the upcoming launch.]</p>
+        </section>
+
+        <section class="architecture">
+            <h2>2. Containerization Architecture & Strategy (Sprint 1)</h2>
+            <p>To eliminate environmental discrepancies and optimize resource utilization, the AI Grader v2 API has been fully containerized utilizing Docker. Below is the configuration and strategy summary for the production-ready image.</p>
+            
+            <h3>2.1 Multi-Stage Dockerfile Design</h3>
+            <div class="instructions">
+                <strong>Consultant Instructions:</strong> Explain how your multi-stage Dockerfile minimizes the final image size and attack surface. Explicitly mention the exclusion of build tools like Maven/JDK in the runtime stage.
+            </div>
+            <p>[Insert your multi-stage build explanation here]</p>
+
+            <h3>2.2 Security & Compliance</h3>
+            <div class="instructions">
+                <strong>Consultant Instructions:</strong> Document how you utilized the <code>USER</code> instruction to ensure the application runs as a non-root user.
+            </div>
+            <p>[Insert security configuration details here]</p>
+
+            <h3>2.3 Network, Configuration & Health Monitoring</h3>
+            <ul>
+                <li><strong>Exposed Ports:</strong> API strictly exposed on port <code>8080</code>.</li>
+                <li><strong>Environment Variables:</strong> <code>SPRING_PROFILES_ACTIVE=prod</code> enforced at runtime.</li>
+                <li><strong>Health Check:</strong> <br>
+                    <div class="instructions">
+                        <strong>Consultant Instructions:</strong> Provide the exact <code>HEALTHCHECK</code> instruction used to ping the <code>/health</code> endpoint every 30 seconds.
+                    </div>
+                    [Insert HEALTHCHECK details here]
+                </li>
+            </ul>
+
+            <h3>2.4 Lifecycle Management Scripts</h3>
+            <p>The <code>start_grader.sh</code> shell script orchestrates the local deployment. The script executes the following workflow:</p>
+            <ol>
+                <li>Builds the image from the Dockerfile.</li>
+                <li>Pulls required base dependencies.</li>
+                <li>Runs the container in the foreground temporarily for live console debugging.</li>
+                <li>Transitions to detached mode (<code>-d</code>) mapping port 8080 (<code>-p 8080:8080</code>) with the container name <code>sprints-grader</code>.</li>
+            </ol>
+            <div class="instructions">
+                <strong>Consultant Instructions:</strong> Paste a snippet of your core <code>docker run</code> command below.
+            </div>
+            <p>[Insert shell script snippet here]</p>
+        </section>
+
+        <section class="automation-testing">
+            <h2>3. API Automation Testing Overview (Sprint 2)</h2>
+            <p>To ensure high availability and accurate grading under load, a dual-pronged testing approach was implemented utilizing Postman for exploratory/environment testing and Java with REST Assured for robust automation.</p>
+
+            <h3>3.1 Postman Configuration & Environment Strategy</h3>
+            <ul>
+                <li><strong>Environments Setup:</strong> Configurations established for Dev, Staging, and Prod targeting <code>{{baseUrl}}</code>.</li>
+                <li><strong>Dynamic Authentication:</strong> Pre-request scripts implemented to programmatically generate a mock JWT authentication token and securely assign it to the <code>{{auth_token}}</code> variable.</li>
+                <li><strong>Endpoint Validation:</strong> Tests validating the <code>/api/v1/grade</code> endpoint, ensuring HTTP 200 status codes and verifying the successful parsing of nested JSON objects (<code>score</code> and <code>feedback</code>).</li>
+            </ul>
+
+            <h3>3.2 Java REST Assured Automation Framework</h3>
+            <p>The core automation framework is driven by Java and REST Assured, utilizing BDD syntax (<code>given().when().then()</code>). Before implementation, pseudo-code was documented within the test classes to map execution flow.</p>
+            <div class="instructions">
+                <strong>Consultant Instructions:</strong> Briefly describe your approach to handling the Negative Path testing (400 Bad Request) and the Data-Driven testing utilizing the <code>student_submissions_mock_data.json</code> file (50 records).
+            </div>
+            <p>[Insert REST Assured implementation details here]</p>
+        </section>
+
+        <section class="test-execution">
+            <h2>4. Test Execution Summary</h2>
+            <div class="instructions">
+                <strong>Consultant Instructions:</strong> Update the table below with your actual test execution results. If tests failed during your capstone, mark them as fail and add a brief note in the Notes column explaining the bug.
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Test Suite ID</th>
+                        <th>Target Endpoint</th>
+                        <th>Test Objective</th>
+                        <th>Tool Used</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>TS-001</td>
+                        <td><code>/health</code></td>
+                        <td>Validate API readiness and 200 OK status</td>
+                        <td>Postman</td>
+                        <td class="status-pending">[Update Status]</td>
+                        <td>[Insert Notes]</td>
+                    </tr>
+                    <tr>
+                        <td>TS-002</td>
+                        <td><code>/api/v1/grade</code></td>
+                        <td>Validate nested JSON response parsing (score, feedback)</td>
+                        <td>Postman</td>
+                        <td class="status-pending">[Update Status]</td>
+                        <td>[Insert Notes]</td>
+                    </tr>
+                    <tr>
+                        <td>TS-003</td>
+                        <td><code>/api/v1/grade</code></td>
+                        <td>Negative Path: Omitted required parameters yield 400 Bad Request</td>
+                        <td>REST Assured (Java)</td>
+                        <td class="status-pending">[Update Status]</td>
+                        <td>[Insert Notes]</td>
+                    </tr>
+                    <tr>
+                        <td>TS-004</td>
+                        <td><code>/api/v1/grade</code></td>
+                        <td>Data-driven execution: 50 JSON payloads from mock dataset</td>
+                        <td>REST Assured (Java)</td>
+                        <td class="status-pending">[Update Status]</td>
+                        <td>Iterated over student_submissions_mock_data.json</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="deliverables">
+            <h2>5. Deliverables Checklist</h2>
+            <p>The following assets have been submitted alongside this technical report:</p>
+            <ul>
+                <li>[ ] Multi-stage <code>Dockerfile</code></li>
+                <li>[ ] <code>start_grader.sh</code> execution script</li>
+                <li>[ ] Postman Collection & Environment Export JSONs</li>
+                <li>[ ] Java REST Assured test suite source code (with embedded pseudocode)</li>
+                <li>[ ] 8-10 Slide Final Presentation Deck</li>
+                <li>[ ] 3-5 Minute MP4 Video Walkthrough / Demo</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 Sprints.ai. All rights reserved. Confidential and Proprietary.</p>
+            <p>This report template is part of the Advanced DevOps and QA Automation Capstone Engagement.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

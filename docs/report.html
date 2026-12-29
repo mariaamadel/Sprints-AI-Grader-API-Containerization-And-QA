@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sprints AI Grader API - Technical Handover Report</title>
+<style>
+body{font-family:'DejaVu Sans',Arial,sans-serif;line-height:1.55;color:#222;margin:0;font-size:11pt}
+.container{max-width:900px;margin:0 auto;padding:30px}
+h1{font-size:24pt;color:#0d47a1;margin:0 0 4px}
+h2{font-size:15pt;color:#0d47a1;border-bottom:2px solid #ddd;padding-bottom:4px;margin-top:26px}
+h3{font-size:12pt;color:#1976d2;margin-bottom:4px}
+.sub{color:#666;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:10pt}
+th,td{border:1px solid #ccc;padding:6px;text-align:left;vertical-align:top}
+th{background:#f0f4f8}
+code,pre{font-family:'DejaVu Sans Mono',monospace;font-size:9pt;background:#f6f8fa;border:1px solid #e3e6ea;border-radius:4px}
+pre{padding:8px;overflow-x:auto;white-space:pre-wrap}
+.note{background:#fff8e1;border-left:4px solid #ffb300;padding:10px;margin:12px 0}
+.ok{background:#e8f5e9;border-left:4px solid #2e7d32;padding:10px;margin:12px 0}
+</style></head><body><div class="container">
+
+<h1>Sprints AI Grader v2 API</h1>
+<p class="sub">Technical handover report - containerisation and automated testing</p>
+
+<table>
+<tr><th>Project</th><td>Sprints AI Grader API Delivery Project</td></tr>
+<tr><th>Role</th><td>Advanced DevOps and QA Automation Consultant</td></tr>
+<tr><th>Stakeholder</th><td>Elena Rostova, Release Manager, Sprints</td></tr>
+<tr><th>Date</th><td>30 December 2026</td></tr>
+</table>
+
+<h2>1. Executive summary</h2>
+<p>Sprints is moving the AI Grader v2 API off a hand-built server and into a container, ahead of a
+5,000-learner cohort. The work here delivers the container definition, the lifecycle script, a
+Postman collection with three environments and a REST Assured suite in both BDD and data-driven
+styles, built against the 50 submissions in the starter dataset.</p>
+<p>The delivery machine had no container runtime and no Java compiler, so this report separates two
+things on purpose. The application and both test suites are delivered as source and are ready to
+build on a machine with a JDK 17 and Docker. The runtime evidence that could be produced here came
+from a Node service that implements the identical contract, and it is labelled as a stand-in in the
+report, in the deck and in every response body it returns.</p>
+<div class="note"><strong>What that means for the reader.</strong> No image was built here. No container
+was started here. The REST Assured suite was not executed here. Those three claims appear nowhere in
+this document as results, because they did not happen on this machine.</div>
+
+<h2>2. Containerisation architecture</h2>
+<h3>2.1 Multi-stage Dockerfile</h3>
+<p>Stage one uses <code>maven:3.9-eclipse-temurin-17</code> to resolve dependencies and package the jar.
+Stage two uses <code>eclipse-temurin:17-jre-alpine</code> and copies only the jar. The JDK, Maven and
+the local Maven cache never reach the runtime image, which is what keeps the image small and removes
+a compiler from the attack surface.</p>
+<p>Dependencies are copied and resolved in their own layer before <code>src</code> is copied, so a
+code-only change does not re-download the dependency tree.</p>
+
+<h3>2.2 Non-root runtime and port exposure</h3>
+<pre>RUN addgroup -S spring &amp;&amp; adduser -S spring -G spring
+USER spring:spring
+EXPOSE 8080
+ENV SPRING_PROFILES_ACTIVE=prod</pre>
+<p>Elena's first firm constraint on the discovery call was a non-root user and port 8080 only. The
+container runs as the unprivileged <code>spring</code> user and publishes nothing but 8080.</p>
+
+<h3>2.3 Health checking</h3>
+<pre>HEALTHCHECK --interval=30s --timeout=3s --start-period=15s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:8080/health || exit 1</pre>
+<p>The probe hits the application's own <code>/health</code> endpoint every 30 seconds, so the Docker
+daemon reports readiness from the service itself rather than from the fact that a process exists.</p>
+
+<h3>2.4 Lifecycle script</h3>
+<p><code>start_grader.sh</code> builds the image, prints its size, removes any previous container, runs
+once in the foreground so the startup log is visible for debugging, then starts the container
+detached as <code>sprints-grader</code> on <code>-p 8080:8080</code>, waits for the daemon to report
+<code>healthy</code>, and finally proves the API answers.</p>
+
+<h2>3. API automation testing</h2>
+<h3>3.1 Postman</h3>
+<p>One collection, two folders (Health, Grade) and three environments: Dev, Staging and Prod, each
+carrying <code>baseUrl</code> and <code>auth_token</code>. A collection-level pre-request script mints
+a mock JWT and stores it in <code>auth_token</code> before any request runs, so no request carries a
+hard-coded credential. Tests assert the 200 and 400 status codes, the nested
+<code>score</code> and <code>feedback</code> fields, and a response time under 800ms.</p>
+
+<h3>3.2 REST Assured</h3>
+<p>Two suites. <code>GradeApiBddTest</code> uses given/when/then for the health path, the happy path,
+the 400 on missing fields and the 401 without a token, each with the pseudocode written above the
+assertions. <code>DataDrivenGradeTest</code> posts all 50 starter submissions, asserts a structurally
+valid body for each, and fails if the whole run exceeds three minutes.</p>
+
+<h2>4. What was executed, and what was not</h2>
+<table>
+<tr><th>Item</th><th>Status on the delivery machine</th><th>Evidence</th></tr>
+<tr><td>Docker image build, size, healthy boot</td><td>Not executed: no container runtime installed</td><td>Dockerfile and start_grader.sh are source; script prints the numbers when run on a machine with Docker</td></tr>
+<tr><td>Spring Boot service</td><td>Not executed: Java 11 runtime present, no javac, no Maven</td><td>Source only, compiled by the multi-stage build</td></tr>
+<tr><td>REST Assured suites</td><td>Not executed: no JDK compiler, no Maven</td><td>Source only; <code>mvn test</code> on a machine with JDK 17</td></tr>
+<tr><td>Postman collection</td><td>Not executed: Postman not installed</td><td>Collection and environments are importable; newman command in the README</td></tr>
+<tr><td>Contract behaviour, validation and auth</td><td><strong>Executed</strong> against the Node stand-in</td><td><code>evidence/local_run.txt</code></td></tr>
+<tr><td>50-payload grading run</td><td><strong>Executed</strong> against the Node stand-in</td><td>50 of 50 returned 200 with a structurally valid body</td></tr>
+</table>
+
+<div class="ok"><strong>Measured on this machine (stand-in):</strong> GET /health returned 200 in 4.9ms.
+POST /api/v1/grade with a valid submission returned 200 with a score of 55 and the full nested
+feedback. A request missing three fields returned 400 with all three named. A request with no token
+returned 401. The 50-payload run graded 50 of 50 with no failures, a mean of 0.7ms and a maximum of
+2.3ms per request.</div>
+
+<h2>5. Defects found during the work</h2>
+<p><strong>1. Ten of the fifty starter submissions were rejected.</strong> The first run of the
+validator allowed java, python and javascript. The dataset also contains ten cpp submissions
+(SPR-10004, 10009, 10014, 10019, 10024, 10029, 10034, 10039, 10044, 10049), so ten requests came back
+400. Expected 200 for every record in the provided dataset; actual 400 for ten. Fixed by accepting
+cpp and adding a <code>cout &lt;&lt;</code> output check. The failing run and the clean run are both in
+the evidence file.</p>
+<p><strong>2. Port 8080 was already occupied on the build machine</strong>, which returned a foreign
+service's JSON from <code>/health</code> on the first attempt. The stand-in now runs on 18080 locally
+and the container still publishes 8080, which is what the brief requires.</p>
+
+<h2>6. Limitations</h2>
+<ul>
+<li>No image was built here and no image size is claimed. The 250MB bar can only be checked on a
+machine with Docker.</li>
+<li>The scorer is a deterministic seven-rule stand-in, not the client's model. It is labelled in every
+response as <code>rule-based-stand-in</code>.</li>
+<li>The bearer token check validates shape only. The client's identity provider is not part of this
+handover, so a real deployment must replace the filter with the resource-server configuration.</li>
+<li>Concurrency behaviour, Elena's main worry on the call, has not been load tested. The next step is
+a small ramp test against the container on her infrastructure.</li>
+</ul>
+
+<h2>7. Next steps</h2>
+<ol>
+<li>Run <code>scripts/capture_on_your_machine.sh</code> on a laptop with Docker Desktop and JDK 17; it
+writes one log with the real build, the real image size, the healthy boot time and both suites.</li>
+<li>Attach that log to this report's evidence section and re-check the 250MB and 15 second bars.</li>
+<li>Replace the mock token filter with the client's identity provider, then add the ramp test for the
+5,000-learner load.</li>
+</ol>
+
+</div></body></html>

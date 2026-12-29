@@ -1,0 +1,14 @@
+### health
+{"status":"UP","service":"sprints-ai-grader","version":"2.0.0-standin","uptime_seconds":2}
+HTTP 200 in 0.003549s
+### grade, valid payload (first record of the 50)
+{"student_id":"SPR-10001","assignment_id":"ASG-HW-01","score":55,"max_score":100,"passed":false,"engine":"rule-based-stand-in","feedback":{"summary":"Submission scores 55 of 100, below the pass mark of 60.","strengths":["Defines a class or a function","Produces output","Body is at least 80 characters"],"improvements":["Uses a loop or a conditional","Contains at least one comment","Handles an error path","Has a named method or function beyond the entry point"],"language":"java","checks":[{"id":"structure","description":"Defines a class or a function","points_possible":20,"passed":true,"points_awarded":20,"language":"java"},{"id":"output","description":"Produces output","points_possible":20,"passed":true,"points_awarded":20,"language":"java"},{"id":"control_flow","description":"Uses a loop or a conditional","points_possible":15,"passed":false,"points_awarded":0,"language":"java"},{"id":"comments","description":"Contains at least one comment","points_possible":10,"passed":false,"points_awarded":0,"language":"java"},{"id":"substance","description":"Body is at least 80 characters","points_possible":15,"passed":true,"points_awarded":15,"language":"java"},{"id":"error_handling","description":"Handles an error path","points_possible":10,"passed":false,"points_awarded":0,"language":"java"},{"id":"decomposition","description":"Has a named method or function beyond the entry point","points_possible":10,"passed":false,"points_awarded":0,"language":"java"}]},"graded_at":"2026-12-29T22:14:20.859Z"}
+HTTP 200 in 0.001523s
+### grade, missing required fields
+{"error":"VALIDATION_ERROR","message":"One or more required fields are missing or invalid","details":[{"field":"assignment_id","issue":"is required"},{"field":"language","issue":"is required"},{"field":"code_snippet","issue":"is required"}]}
+HTTP 400 in 0.000669s
+### grade, no bearer token
+{"error":"UNAUTHORIZED","message":"A bearer token is required. The Postman pre-request script generates one."}
+HTTP 401 in 0.000524s
+### all 50 payloads
+graded=50 failed=0 max_ms=2.3 mean_ms=0.7 total_s=0.04
